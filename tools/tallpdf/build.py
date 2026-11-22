@@ -77,6 +77,8 @@ a { color: var(--accent); }
 .card h3 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
 .card p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
 .card .ico { width: 44px; height: 30px; }
+.steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 44rem; color: var(--ink-2); }
+.steps b { color: var(--ink); font-weight: 600; }
 .faq { display: grid; gap: 10px; max-width: 46rem; }
 .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .faq summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
@@ -250,20 +252,14 @@ CONTACT_JS = """<script>
 FAQ = [
     ('Is my file uploaded anywhere?',
      'No. The whole job runs inside your browser. Your PDF is read on your own device and the new PDF is built there too. Nothing is sent to a server.'),
-    ('Does it change my original file?',
-     'No. You get a new PDF. The original stays exactly as it was.'),
     ('Will the text and pictures stay sharp?',
      'Yes. The tool cuts the original page into pieces without re-drawing it, so text stays crisp and scanned images are not compressed again.'),
     ('What page sizes can I get?',
      'Letter (portrait or landscape), A4, Legal, Tabloid, A5, or any custom size you type in.'),
     ('Why is my PDF one very long page?',
      'Some note apps and scanners save a whole note or scan as one continuous page instead of breaking it into sheets as they go. Regular PDF tools split a file between pages, so they cannot help here.'),
-    ('My PDF has more than one page. Can I use it?',
-     'Yes. If the file has several pages, pick the one you want to slice from the Page to slice menu.'),
     ('Does it work on a phone?',
      'It is built to work in a phone browser. Placing cuts is easier on a computer with a mouse, and very long pages load faster there.'),
-    ('Is it free?',
-     'Yes. There is no account to make and nothing to install.'),
 ]
 
 def faq_html():
@@ -308,6 +304,17 @@ HOME_BELOW = """
     <div class="card">%s<h3>Drag to adjust</h3><p>Every cut is a dashed line you can move. Its label tells you whether it sits in a gap or passes through content.</p></div>
     <div class="card">%s<h3>Leave sections out</h3><p>Put a cut above and below something you do not want, like a checklist, then untick it. It is skipped in the new PDF.</p></div>
   </div>
+</section>
+
+<section class="sec" aria-labelledby="howto">
+  <h2 id="howto">How to split a tall PDF into pages</h2>
+  <ol class="steps">
+    <li><b>Open your PDF</b>: drop the tall PDF onto the tool above, or press <b>Open a PDF</b> and pick it.</li>
+    <li><b>Pick a page size</b>, such as Letter or A4. Leave Cuts on <b>Automatic</b> and the tool places the cuts in the gaps for you.</li>
+    <li><b>Move a cut if you want</b> by dragging its dashed line. Its label says clean when it sits in a gap.</li>
+    <li><b>Press Download sliced PDF</b> to save a normal multi-page PDF you can print or share.</li>
+  </ol>
+  <p>The <a href="how-to.html">full guide</a> shows each step with a short demo, including how to leave a section out.</p>
 </section>
 
 <section class="sec" aria-labelledby="faq">
