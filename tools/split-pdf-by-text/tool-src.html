@@ -324,21 +324,56 @@ dialog.viewer::backdrop { background: rgba(10, 14, 22, 0.7); }
 
 .dock { display: none; }
 
-dialog.spot { width: min(860px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); overflow: auto; }
-dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
-.spot-in { display: grid; gap: 12px; padding: 18px; }
-.spot-in h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
-.spot-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
-.spot-bar .pn { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
+dialog.spot { width: calc(100vw - 24px); height: calc(100vh - 24px); height: calc(100dvh - 24px); max-width: none; max-height: none; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); overflow: hidden; }
+dialog.spot[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+dialog.spot::backdrop { background: rgba(10, 14, 22, 0.7); }
+.sp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.sp-bar h2 { margin: 0 auto 0 4px; font-size: 17px; letter-spacing: -0.01em; }
+.sp-bar .btn-row { align-items: center; gap: 6px; }
+.sp-bar .btn { min-width: 40px; min-height: 40px; }
+.sp-bar .pn, .sp-pct { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); text-align: center; }
+.sp-bar .pn { min-width: 9ch; }
+.sp-pct { min-width: 5ch; }
+.sp-scroll { overflow: auto; scrollbar-gutter: stable; background: var(--stage); padding: 12px; overscroll-behavior: contain; touch-action: pan-x pan-y; }
 .spot-view { position: relative; margin: 0 auto; background: #fff; box-shadow: var(--paper-shadow); line-height: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
-.spot-view canvas { display: block; width: 100%; height: 100%; }
-.spot-view .sel { position: absolute; border: 2px solid var(--cut); background: var(--cut-soft); }
-.spot-view .tx { position: absolute; }
-.spot-view .tx:hover { background: rgba(14, 116, 144, 0.14); outline: 1px solid var(--accent); }
-.spot-found { margin: 0; font-size: 15px; min-height: 1.5em; overflow-wrap: anywhere; }
+.spot-view canvas { position: absolute; display: block; }
+.spot-view .sp-base { left: 0; top: 0; width: 100%; height: 100%; }
+.sp-lines { position: absolute; inset: 0; pointer-events: none; }
+.sp-lines .tx { position: absolute; border-radius: 2px; }
+@media (hover: hover) {
+  .sp-lines { opacity: 0; transition: opacity 0.15s; }
+  .spot-view:hover .sp-lines { opacity: 1; }
+  .sp-lines .tx { outline: 1px solid rgba(14, 116, 144, 0.3); }
+  .sp-lines .tx.on { background: rgba(14, 116, 144, 0.14); outline: 1.5px solid var(--accent); }
+}
+.spot-view .sel { position: absolute; border: 2px solid var(--cut); background: var(--cut-soft); cursor: move; }
+.sp-h { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: #fff; border: 2px solid var(--cut); border-radius: 3px; }
+.sp-h::before { content: ''; position: absolute; inset: -3px; }
+@media (pointer: coarse) { .sp-h::before { inset: -9px; } }
+.sel.small .sp-h.n, .sel.small .sp-h.s, .sel.small .sp-h.w, .sel.small .sp-h.e { display: none; }
+.sp-h.nw { left: 0; top: 0; cursor: nwse-resize; } .sp-h.n { left: 50%; top: 0; cursor: ns-resize; } .sp-h.ne { left: 100%; top: 0; cursor: nesw-resize; }
+.sp-h.w { left: 0; top: 50%; cursor: ew-resize; } .sp-h.e { left: 100%; top: 50%; cursor: ew-resize; }
+.sp-h.sw { left: 0; top: 100%; cursor: nesw-resize; } .sp-h.s { left: 50%; top: 100%; cursor: ns-resize; } .sp-h.se { left: 100%; top: 100%; cursor: nwse-resize; }
+.sp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 14px; border-top: 1px solid var(--line); }
+.sp-say { flex: 1 1 320px; min-width: 0; display: grid; gap: 2px; }
+.sp-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; max-width: 100%; }
+.spot-found { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
 .spot-found b { font-family: var(--font-mono); font-weight: 500; background: var(--cut-soft); padding: 1px 5px; border-radius: 4px; }
-.spot-in select { min-height: 40px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); width: 100%; font-size: 15px; }
-.spot-in .row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.sp-foot select { min-height: 40px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); width: 16rem; max-width: 100%; min-width: 0; font-size: 15px; }
+.sp-foot .row { display: flex; gap: 10px; }
+@media (max-width: 700px) {
+  dialog.spot { width: 100%; height: 100%; height: 100dvh; max-width: 100%; max-height: 100%; margin: 0; border: 0; border-radius: 0; }
+  .sp-bar { padding: 6px 8px; gap: 6px 8px; }
+  .sp-bar h2 { font-size: 15px; flex: 1 0 100%; }
+  .sp-scroll { padding: 6px; }
+  .sp-foot { padding: 8px; gap: 6px 8px; }
+  .sp-say { flex-basis: 100%; }
+  .sp-say .hint { display: none; }
+  .sp-pick { flex: 1 1 100%; }
+  .sp-pick label { display: none; }
+  .sp-foot select { flex: 1 1 0; width: 0; }
+  .sp-foot .row { flex: 1 1 100%; justify-content: flex-end; }
+}
 
 @media (max-width: 860px) {
   body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
@@ -498,17 +533,28 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
   </section>
 
   <dialog class="spot" id="spotDlg" aria-labelledby="spotTitle">
-    <div class="spot-in">
+    <div class="sp-bar">
       <h2 id="spotTitle">Mark the spot that changes</h2>
-      <p class="hint">Drag a box over the name or number that is different in each document. Or click on it. Make the box a little wider than the text, so longer names still fit.</p>
-      <div class="spot-bar">
-        <div class="btn-row"><button type="button" class="btn small" id="spPrev">Previous page</button><button type="button" class="btn small" id="spNext">Next page</button></div>
+      <div class="btn-row">
+        <button type="button" class="btn small" id="spPrev" aria-label="Previous page">&#8249; Prev</button>
         <span class="pn" id="spPn"></span>
+        <button type="button" class="btn small" id="spNext" aria-label="Next page">Next &#8250;</button>
       </div>
-      <div class="spot-view" id="spView" tabindex="0" aria-label="Page. With the keyboard, use the arrow keys to move the box and Shift with the arrow keys to resize it."><canvas id="spCanvas"></canvas><div class="sel" id="spSel" hidden></div></div>
-      <p class="spot-found" id="spFound" aria-live="polite"></p>
-      <label class="hint" for="spList">Or pick the text from a list</label>
-      <select id="spList"></select>
+      <div class="btn-row">
+        <button type="button" class="btn small" id="spOut" aria-label="Zoom out">&minus;</button>
+        <span class="sp-pct" id="spPct" aria-live="polite">100%</span>
+        <button type="button" class="btn small" id="spIn" aria-label="Zoom in">+</button>
+        <button type="button" class="btn small" id="spFitW">Fit width</button>
+        <button type="button" class="btn small" id="spFitP">Fit page</button>
+      </div>
+    </div>
+    <div class="sp-scroll" id="spScroll"><div class="spot-view" id="spView" tabindex="0" aria-label="Page. With the keyboard, use the arrow keys to move the box and Shift with the arrow keys to resize it. Plus and minus zoom."><canvas class="sp-base" id="spCanvas"></canvas><div class="sp-lines" id="spLines"></div><div class="sel" id="spSel" hidden><i class="sp-h nw" data-h="nw"></i><i class="sp-h n" data-h="n"></i><i class="sp-h ne" data-h="ne"></i><i class="sp-h w" data-h="w"></i><i class="sp-h e" data-h="e"></i><i class="sp-h sw" data-h="sw"></i><i class="sp-h s" data-h="s"></i><i class="sp-h se" data-h="se"></i></div></div></div>
+    <div class="sp-foot">
+      <div class="sp-say">
+        <p class="spot-found" id="spFound" aria-live="polite"></p>
+        <p class="hint">Drag a box over the name or number that is different in each document, or click on it. Drag the box or its handles to change it. Make it a little wider than the text, so longer names still fit. Zoom with the buttons, Ctrl or Cmd with the mouse wheel, or two fingers.</p>
+      </div>
+      <div class="sp-pick"><label class="hint" for="spList">Or pick the text from a list</label><select id="spList"></select></div>
       <div class="row"><button type="button" class="btn" id="spCancel">Cancel</button><button type="button" class="btn primary" id="spOk">Use this spot</button></div>
     </div>
   </dialog>
@@ -1185,7 +1231,7 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
   $('#vwDlg').addEventListener('close', function () { var cv = $('#vwPage canvas'); cv.width = 0; cv.height = 0; VW.drawn = 0; });
 
   /* ---------- Choosing the spot ---------- */
-  var SP = { page: 0, rect: null, scale: 1, drag: null, token: 0 };
+  var SP = { page: 0, rect: null, scale: 1, fit: 'width', drag: null, pinch: null, ptrs: {}, token: 0, timer: 0, task: null, tile: null, hover: -1 };
   function updateSpotInfo() {
     var el = $('#spotInfo');
     if (!S.area) { el.textContent = 'No spot chosen yet.'; $('#spotBtn').textContent = 'Choose the spot…'; return; }
@@ -1198,22 +1244,117 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
     if (!S.n) return;
     SP.rect = S.area ? { x: S.area.x, y: S.area.y, w: S.area.w, h: S.area.h } : null;
     SP.page = S.area && S.area.page < S.n ? S.area.page : 0;
+    SP.fit = 'width';
     var dlg = $('#spotDlg');
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     drawSpotPage();
-    $('#spView').focus();
+    $('#spView').focus({ preventScroll: true });
   }
   function closeSpot() { var dlg = $('#spotDlg'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
-  async function drawSpotPage() {
+  // The page is drawn twice: a light copy of the whole page that shows at once, and a sharp copy drawn at
+  // the size on screen times the pixel ratio. When zoomed in far, the sharp copy covers only the part in view,
+  // so it stays within what a canvas can hold, and it is drawn again after you scroll, zoom or resize.
+  function spPad() { return window.innerWidth <= 700 ? 12 : 24; }
+  function fitScale(mode) {
+    var sc = $('#spScroll'), p = S.pages[SP.page], pad = spPad();
+    var w = sc.clientWidth - pad, h = sc.clientHeight - pad;
+    return Math.max(0.1, mode === 'page' ? Math.min(w / p.w, h / p.h) : w / p.w);
+  }
+  function spLimits() { var p = S.pages[SP.page]; return [Math.min(fitScale('page'), 0.5) * 0.5, Math.max(8, 2400 / p.w)]; }
+  // Sets the zoom (CSS pixels per PDF point) and keeps the spot under (ax, ay) where it is
+  function spZoom(scale, ax, ay) {
+    var sc = $('#spScroll'), v = $('#spView'), p = S.pages[SP.page], lim = spLimits();
+    scale = clamp(scale, lim[0], lim[1]);
+    var sb = sc.getBoundingClientRect(), b = v.getBoundingClientRect();
+    if (ax == null) { ax = sb.left + sc.clientWidth / 2; ay = sb.top + sc.clientHeight / 2; }
+    var fx = b.width ? (ax - b.left) / b.width : 0.5, fy = b.height ? (ay - b.top) / b.height : 0;
+    SP.scale = scale;
+    v.style.width = Math.round(p.w * scale) + 'px';
+    v.style.height = Math.round(p.h * scale) + 'px';
+    var b2 = v.getBoundingClientRect();
+    sc.scrollLeft += b2.left + fx * b2.width - ax;
+    sc.scrollTop += b2.top + fy * b2.height - ay;
+    $('#spPct').textContent = Math.round(scale * 75) + '%';   // 100% is the page at its real size (96 pixels per inch)
+    $('#spOut').disabled = scale <= lim[0] + 1e-6;
+    $('#spIn').disabled = scale >= lim[1] - 1e-6;
+    $('#spFitW').setAttribute('aria-pressed', SP.fit === 'width');
+    $('#spFitP').setAttribute('aria-pressed', SP.fit === 'page');
+    spHandles();
+    spSharpSoon(80);
+  }
+  function spFit(mode) { SP.fit = mode; spZoom(fitScale(mode)); if (mode === 'page') $('#spScroll').scrollTop = 0; }
+  function spStep(dir) { SP.fit = null; spZoom(SP.scale * (dir > 0 ? 1.25 : 0.8)); }
+  function spSharpSoon(ms) { clearTimeout(SP.timer); SP.timer = setTimeout(spSharp, ms); }
+  async function spBase(i, token) {
+    try {
+      var page = await S.pdf.getPage(i + 1), p = S.pages[i];
+      var px = Math.min(1600, Math.round(fitScale('width') * p.w * spDpr()));
+      var vp = page.getViewport({ scale: px / p.w });
+      var cv = document.createElement('canvas');
+      cv.className = 'sp-base'; cv.id = 'spCanvas';
+      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+      if (token !== SP.token) return;
+      var old = $('#spCanvas'); old.width = 0; old.height = 0;
+      $('#spView').replaceChild(cv, old);
+    } catch (e) { /* leave it blank */ }
+  }
+  function spDpr() { return Math.min(3, window.devicePixelRatio || 1); }
+  async function spSharp() {
+    if (!$('#spotDlg').open || !S.pdf) return;
+    var i = SP.page, p = S.pages[i], v = $('#spView'), sc = $('#spScroll'), d = spDpr(), s = SP.scale;
+    var W = p.w * s, H = p.h * s;
+    // The part of the page in view, with some room round it for scrolling
+    var vb = v.getBoundingClientRect(), sb = sc.getBoundingClientRect();
+    var x0 = Math.max(0, sb.left - vb.left), y0 = Math.max(0, sb.top - vb.top);
+    var x1 = Math.min(W, sb.right - vb.left), y1 = Math.min(H, sb.bottom - vb.top);
+    if (x1 <= x0 || y1 <= y0) return;
+    var x, y, w, h;
+    if (W * d <= 4096 && H * d <= 4096 && W * H * d * d <= 16e6) { x = 0; y = 0; w = W; h = H; }   // small enough: the whole page
+    else {
+      // The part in view at full sharpness first; the room round it shrinks to stay inside the canvas limits
+      var k = Math.min(1, 4096 / ((x1 - x0) * d), 4096 / ((y1 - y0) * d), Math.sqrt(16e6 / ((x1 - x0) * (y1 - y0) * d * d)));
+      if (k < 1) { d *= k; }   // a huge screen: a little less sharp rather than no picture
+      var mx = Math.max(0, Math.min((x1 - x0) * 0.5, (4096 / d - (x1 - x0)) / 2));
+      var my = Math.max(0, Math.min((y1 - y0) * 0.5, (4096 / d - (y1 - y0)) / 2));
+      while (mx + my > 0 && (x1 - x0 + 2 * mx) * (y1 - y0 + 2 * my) * d * d > 16e6) { mx *= 0.8; my *= 0.8; if (mx + my < 8) { mx = my = 0; } }
+      x = Math.max(0, x0 - mx); y = Math.max(0, y0 - my); w = Math.min(W, x1 + mx) - x; h = Math.min(H, y1 + my) - y;
+    }
+    var t = SP.tile;
+    if (t && t.page === i && Math.abs(t.s - s) < 1e-6 && t.d === d && t.x <= x0 && t.y <= y0 && t.x + t.w >= x1 && t.y + t.h >= y1) return;
+    if (SP.task) { try { SP.task.cancel(); } catch (e) { /* already done */ } SP.task = null; }
+    var token = SP.token;
+    try {
+      var page = await S.pdf.getPage(i + 1);
+      if (token !== SP.token) return;
+      var vp = page.getViewport({ scale: s * d, offsetX: -x * d, offsetY: -y * d });
+      var cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(w * d)); cv.height = Math.max(1, Math.round(h * d));
+      var task = page.render({ canvasContext: cv.getContext('2d'), viewport: vp });
+      SP.task = task;
+      await task.promise;
+      if (token !== SP.token || SP.task !== task) return;
+      SP.task = null;
+      // Placed as a share of the page, so while you zoom it stretches with the page until the next redraw
+      cv.className = 'sp-sharp';
+      cv.style.cssText = 'left:' + (x / W * 100) + '%;top:' + (y / H * 100) + '%;width:' + (w / W * 100) + '%;height:' + (h / H * 100) + '%';
+      var old = v.querySelector('.sp-sharp');
+      if (old) { old.width = 0; old.height = 0; old.remove(); }
+      v.insertBefore(cv, $('#spLines'));
+      SP.tile = { page: i, s: s, d: d, x: x, y: y, w: w, h: h };
+    } catch (e) { /* cancelled, or leave the light copy showing */ }
+  }
+  function spDropSharp() {
+    if (SP.task) { try { SP.task.cancel(); } catch (e) { /* already done */ } SP.task = null; }
+    var old = $('#spView').querySelector('.sp-sharp');
+    if (old) { old.width = 0; old.height = 0; old.remove(); }
+    SP.tile = null;
+  }
+  function drawSpotPage() {
     var i = SP.page, p = S.pages[i], token = ++SP.token;
     $('#spPn').textContent = 'Page ' + (i + 1) + ' of ' + S.n;
     $('#spPrev').disabled = i === 0;
     $('#spNext').disabled = i >= S.n - 1;
-    var view = $('#spView');
-    var maxW = Math.min(view.parentNode.clientWidth, 800), maxH = Math.max(300, window.innerHeight - 400);
-    var cssW = Math.min(maxW, maxH * p.w / p.h);
-    view.style.width = cssW + 'px';
-    view.style.height = (cssW * p.h / p.w) + 'px';
     var list = $('#spList'), seen = {}, opts = ['<option value="">Choose a line of text…</option>'];
     p.spans.forEach(function (sp, k) {
       var t = p.text.slice(sp.s, sp.e).trim();
@@ -1222,24 +1363,38 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
       opts.push('<option value="' + k + '">' + esc(t.slice(0, 70)) + '</option>');
     });
     list.innerHTML = opts.length > 1 ? opts.join('') : '<option value="">No text on this page</option>';
+    // Faint outlines round the pieces of text, shown while the pointer is over the page
+    $('#spLines').innerHTML = p.spans.slice(0, 3000).map(function (sp) { return '<i class="tx" style="' + boxStyle(sp.x, sp.y, sp.w, sp.h) + '"></i>'; }).join('');
+    SP.hover = -1;
+    spDropSharp();
+    var old = $('#spCanvas'); old.width = 0; old.height = 0;
     showSel();
-    try {
-      var page = await S.pdf.getPage(i + 1);
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
-      var vp = page.getViewport({ scale: cssW * dpr / p.w });
-      var cv = $('#spCanvas');
-      if (token !== SP.token) return;
-      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
-      await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
-    } catch (e) { /* leave it blank */ }
+    spZoom(SP.fit ? fitScale(SP.fit) : SP.scale);
+    spShowRect();
+    spBase(i, token);
+  }
+  // Scrolls so the box is in view
+  function spShowRect() {
+    var sc = $('#spScroll'), r = SP.rect, p = S.pages[SP.page];
+    if (!r) { sc.scrollTop = 0; return; }
+    var W = p.w * SP.scale, H = p.h * SP.scale;
+    sc.scrollTop = r.y * H - sc.clientHeight * 0.3;
+    sc.scrollLeft = (r.x + r.w / 2) * W - sc.clientWidth / 2;
   }
   function showSel() {
     var sel = $('#spSel'), r = SP.rect;
     sel.hidden = !r;
     if (r) sel.setAttribute('style', boxStyle(r.x, r.y, r.w, r.h));
+    spHandles();
     var t = r ? areaText(S.pages[SP.page], r) : '';
     $('#spFound').innerHTML = !r ? 'No spot marked yet.' : t ? 'Text in the spot on this page: <b>' + esc(t) + '</b>' : 'No text inside the box on this page. Make it bigger, or try another page.';
     $('#spOk').disabled = !r;
+  }
+  // Side handles only when the box is big enough on screen for them not to crowd the corners
+  function spHandles() {
+    var r = SP.rect, p = S.pages[SP.page], sel = $('#spSel');
+    if (!r) return;
+    sel.classList.toggle('small', r.h * p.h * SP.scale < 48 || r.w * p.w * SP.scale < 64);
   }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function spanRect(sp) {
@@ -1247,38 +1402,100 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
     var x = Math.max(0, sp.x - 0.01), y = Math.max(0, sp.y - 0.006);
     return { x: x, y: y, w: Math.min(1 - x, sp.w + Math.max(0.1, sp.w * 0.6) + 0.01), h: Math.min(1 - y, sp.h + 0.012) };
   }
+  // The box is kept as a share of the page's width and height (page space, not screen pixels),
+  // so it stays on the same text at any zoom and reads the same place on every page.
   function pointAt(e) {
     var b = $('#spView').getBoundingClientRect();
     return { x: clamp((e.clientX - b.left) / b.width, 0, 1), y: clamp((e.clientY - b.top) / b.height, 0, 1) };
   }
+  function spanAt(q) {
+    var p = S.pages[SP.page], best = -1, tol = 4 / ($('#spView').clientWidth || 600);
+    p.spans.forEach(function (sp, k) {
+      if (q.x >= sp.x - tol && q.x <= sp.x + sp.w + tol && q.y >= sp.y - tol && q.y <= sp.y + sp.h + tol) {
+        if (best < 0 || sp.w * sp.h < p.spans[best].w * p.spans[best].h) best = k;
+      }
+    });
+    return best;
+  }
+  function spHover(k) {
+    if (k === SP.hover) return;
+    var tx = $('#spLines').children;
+    if (SP.hover >= 0 && tx[SP.hover]) tx[SP.hover].classList.remove('on');
+    if (k >= 0 && tx[k]) tx[k].classList.add('on');
+    SP.hover = k;
+  }
+  function midDist() {
+    var a = Object.keys(SP.ptrs).map(function (k) { return SP.ptrs[k]; });
+    return { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2, d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1 };
+  }
+  var MINW = 0.005, MINH = 0.004;
   $('#spView').addEventListener('pointerdown', function (e) {
-    if (e.button !== 0) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.preventDefault();
-    this.setPointerCapture(e.pointerId);
-    SP.drag = pointAt(e);
+    this.focus({ preventScroll: true });
+    try { this.setPointerCapture(e.pointerId); } catch (err) { /* fine without */ }
+    SP.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var n = Object.keys(SP.ptrs).length;
+    if (n === 2) {
+      // Two fingers: pinch to zoom and move the page. Undo whatever the first finger began.
+      if (SP.drag) { SP.rect = SP.drag.r0; showSel(); }
+      SP.drag = null;
+      var m = midDist();
+      SP.pinch = { d: m.d, s: SP.scale, x: m.x, y: m.y };
+      return;
+    }
+    if (n > 2) return;
+    var q = pointAt(e), h = e.target.closest && e.target.closest('.sp-h');
+    var r0 = SP.rect ? { x: SP.rect.x, y: SP.rect.y, w: SP.rect.w, h: SP.rect.h } : null;
+    SP.drag = { mode: h ? 'size' : (r0 && e.target.closest('#spSel')) ? 'move' : 'draw', h: h ? h.dataset.h : '', q0: q, r0: r0, cx: e.clientX, cy: e.clientY, moved: false };
   });
   $('#spView').addEventListener('pointermove', function (e) {
-    if (!SP.drag) return;
-    var q = pointAt(e), d = SP.drag;
-    SP.rect = { x: Math.min(d.x, q.x), y: Math.min(d.y, q.y), w: Math.abs(q.x - d.x), h: Math.abs(q.y - d.y) };
+    if (SP.ptrs[e.pointerId]) SP.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (SP.pinch && Object.keys(SP.ptrs).length >= 2) {
+      var m = midDist(), sc = $('#spScroll');
+      sc.scrollLeft -= m.x - SP.pinch.x; sc.scrollTop -= m.y - SP.pinch.y;
+      SP.pinch.x = m.x; SP.pinch.y = m.y;
+      SP.fit = null;
+      spZoom(SP.pinch.s * m.d / SP.pinch.d, m.x, m.y);
+      return;
+    }
+    var d = SP.drag, q = pointAt(e);
+    if (!d) { if (e.pointerType === 'mouse') spHover(spanAt(q)); return; }
+    if (!d.moved && Math.hypot(e.clientX - d.cx, e.clientY - d.cy) < 4) return;
+    d.moved = true;
+    var dx = q.x - d.q0.x, dy = q.y - d.q0.y, r;
+    if (d.mode === 'draw') {
+      r = { x: Math.min(d.q0.x, q.x), y: Math.min(d.q0.y, q.y), w: Math.abs(dx), h: Math.abs(dy) };
+    } else if (d.mode === 'move') {
+      r = { x: clamp(d.r0.x + dx, 0, 1 - d.r0.w), y: clamp(d.r0.y + dy, 0, 1 - d.r0.h), w: d.r0.w, h: d.r0.h };
+    } else {
+      var L = d.r0.x, T = d.r0.y, R = L + d.r0.w, B = T + d.r0.h;
+      if (/w/.test(d.h)) L = clamp(L + dx, 0, R - MINW);
+      if (/e/.test(d.h)) R = clamp(R + dx, L + MINW, 1);
+      if (/n/.test(d.h)) T = clamp(T + dy, 0, B - MINH);
+      if (/s/.test(d.h)) B = clamp(B + dy, T + MINH, 1);
+      r = { x: L, y: T, w: R - L, h: B - T };
+    }
+    SP.rect = r;
     showSel();
   });
-  $('#spView').addEventListener('pointerup', function (e) {
-    if (!SP.drag) return;
-    var q = pointAt(e), d = SP.drag;
+  function spUp(e) {
+    delete SP.ptrs[e.pointerId];
+    if (SP.pinch) { if (Object.keys(SP.ptrs).length < 2) { SP.pinch = null; SP.ptrs = {}; } return; }
+    var d = SP.drag;
+    if (!d) return;
     SP.drag = null;
-    if (Math.abs(q.x - d.x) < 0.01 && Math.abs(q.y - d.y) < 0.01) {
+    if (e.type === 'pointercancel') { SP.rect = d.r0; showSel(); return; }
+    if (d.mode === 'draw' && (!d.moved || !SP.rect || SP.rect.w < MINW || SP.rect.h < MINH)) {
       // A click: pick the piece of text under the pointer
-      var p = S.pages[SP.page], best = null;
-      p.spans.forEach(function (sp) {
-        if (q.x >= sp.x - 0.005 && q.x <= sp.x + sp.w + 0.005 && q.y >= sp.y - 0.005 && q.y <= sp.y + sp.h + 0.005) {
-          if (!best || sp.w * sp.h < best.w * best.h) best = sp;
-        }
-      });
-      SP.rect = best ? spanRect(best) : SP.rect;
+      var k = spanAt(pointAt(e));
+      SP.rect = k >= 0 ? spanRect(S.pages[SP.page].spans[k]) : d.r0;
     }
     showSel();
-  });
+  }
+  $('#spView').addEventListener('pointerup', spUp);
+  $('#spView').addEventListener('pointercancel', spUp);
+  $('#spView').addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') spHover(-1); });
   $('#spView').addEventListener('keydown', function (e) {
     var map = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, m = map[e.key];
     if (!m) return;
@@ -1289,15 +1506,52 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
     SP.rect = r;
     showSel();
   });
+  $('#spotDlg').addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, select, textarea')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); spStep(1); }
+    else if (e.key === '-') { e.preventDefault(); spStep(-1); }
+    else if (e.key === '0') { e.preventDefault(); spFit('width'); }
+  });
+  // Ctrl or Cmd with the scroll wheel, and pinch on a trackpad, zoom round the pointer
+  $('#spScroll').addEventListener('wheel', function (e) {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+    SP.fit = null;
+    spZoom(SP.scale * Math.exp(clamp(-dy, -300, 300) * 0.002), e.clientX, e.clientY);
+  }, { passive: false });
+  $('#spScroll').addEventListener('scroll', function () { spSharpSoon(120); }, { passive: true });
+  // A browser zoom that changes only the pixel ratio: draw the sharp copy again
+  (function watchDpr() {
+    if (!window.matchMedia) return;
+    var mq = matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)');
+    var go = function () { if (mq.removeEventListener) mq.removeEventListener('change', go); else mq.removeListener(go); if ($('#spotDlg').open) spSharpSoon(0); watchDpr(); };
+    if (mq.addEventListener) mq.addEventListener('change', go); else mq.addListener(go);
+  })();
+  window.addEventListener('resize', function () {
+    if (!$('#spotDlg').open) return;
+    spZoom(SP.fit ? fitScale(SP.fit) : SP.scale);   // a new window size, or a new browser zoom (pixel ratio)
+  });
   $('#spList').addEventListener('change', function () {
     if (this.value === '') return;
     SP.rect = spanRect(S.pages[SP.page].spans[+this.value]);
     showSel();
+    spShowRect();
   });
   $('#spPrev').addEventListener('click', function () { if (SP.page > 0) { SP.page--; drawSpotPage(); } });
   $('#spNext').addEventListener('click', function () { if (SP.page < S.n - 1) { SP.page++; drawSpotPage(); } });
+  $('#spIn').addEventListener('click', function () { spStep(1); });
+  $('#spOut').addEventListener('click', function () { spStep(-1); });
+  $('#spFitW').addEventListener('click', function () { spFit('width'); });
+  $('#spFitP').addEventListener('click', function () { spFit('page'); });
   $('#spCancel').addEventListener('click', closeSpot);
   $('#spotDlg').addEventListener('click', function (e) { if (e.target === this) closeSpot(); });
+  $('#spotDlg').addEventListener('close', function () {
+    SP.token++; spDropSharp();
+    var cv = $('#spCanvas'); cv.width = 0; cv.height = 0;
+    SP.drag = null; SP.pinch = null; SP.ptrs = {};
+  });
   $('#spOk').addEventListener('click', function () {
     if (!SP.rect) return;
     S.area = { x: SP.rect.x, y: SP.rect.y, w: Math.max(SP.rect.w, 0.005), h: Math.max(SP.rect.h, 0.005), page: SP.page };

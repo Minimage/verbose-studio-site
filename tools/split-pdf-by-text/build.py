@@ -366,7 +366,7 @@ HOWTO = """
   <h2>2. Choose where each new file starts</h2>
   <ul>
     <li><b>When this text appears.</b> Type text that is on the first page of each document and nowhere else, such as <b>Invoice #</b>, <b>Order number</b> or <b>Dear</b>. Matches are highlighted in yellow on the pages as you type. Capital letters and spaces do not need to match exactly.</li>
-    <li><b>When the text in a spot changes.</b> Click <b>Choose the spot</b>, then drag a box over the place where a name or number sits, like the employee name on a payslip. You can also click the text, or pick it from a list. Make the box a little wider than the text, so longer names on other pages still fit. A new file starts on every page where the text in the box is different from the page before. Pages where the box is empty stay with the file before them.</li>
+    <li><b>When the text in a spot changes.</b> Click <b>Choose the spot</b>, then drag a box over the place where a name or number sits, like the employee name on a payslip. You can also click the text, or pick it from a list. Zoom in with the buttons, Ctrl or Cmd with the mouse wheel, or two fingers on a phone, and drag the box or its handles to adjust it. Make the box a little wider than the text, so longer names on other pages still fit. A new file starts on every page where the text in the box is different from the page before. Pages where the box is empty stay with the file before them.</li>
     <li><b>Every N pages.</b> Type how many pages go in each file. This works for any PDF, scanned or not.</li>
   </ul>
   <h2>3. Check the list and the names</h2>
