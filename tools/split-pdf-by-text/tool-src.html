@@ -239,25 +239,86 @@ button, input, select { font: inherit; color: inherit; }
 .fname span { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
 .fmeta { font-size: 12px; color: var(--ink-2); padding-left: 9px; }
 .fmeta .warnx { color: var(--warn); }
-.shead { display: grid; gap: 2px; margin: 22px 0 12px; }
+.shead { display: grid; gap: 8px; margin: 26px 0 16px; }
+.shead-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); padding: 2px; gap: 2px; }
+.seg label { cursor: pointer; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: inline-flex; align-items: center; min-height: 34px; padding: 4px 12px; border-radius: 7px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.seg input:checked + span { background: var(--accent); color: var(--accent-ink); }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg .sl { align-self: center; padding: 0 6px 0 8px; font-size: 13px; color: var(--ink-2); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--ink); }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.sw { flex: none; position: relative; width: 22px; height: 28px; background: #fff; box-shadow: 0 0 0 1px var(--out); }
+.sw.edge { box-shadow: -4px 0 0 0 var(--accent), 0 0 0 1px var(--out); }
+.sw.top { border-top: 4px solid var(--accent); }
+.sw.top.b { border-top-color: #8a63d2; margin-left: -4px; }
+.sw.hlx::after, .sw.arx::after { content: ""; position: absolute; left: 3px; right: 3px; top: 9px; height: 7px; }
+.sw.hlx::after { background: rgba(255, 196, 0, 0.5); outline: 1.5px solid #e0a100; }
+.sw.arx::after { border: 1.5px dashed var(--cut); top: 8px; height: 9px; }
+.sw.gone { opacity: 0.35; }
 
-.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 14px 12px; }
-.thumb { margin: 0; display: grid; gap: 4px; align-content: start; min-width: 0; }
-.thumb .flag { min-height: 20px; font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.thumb .pg { position: relative; background: #fff; box-shadow: var(--paper-shadow); line-height: 0; border-top: 4px solid transparent; }
+.thumbs { --tw: 210px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tw)), 1fr)); gap: 22px 18px; }
+.thumbs.ts-s { --tw: 150px; gap: 16px 12px; }
+.thumbs.ts-l { --tw: 320px; }
+.thumb { margin: 0; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.thumb .flag { min-height: 20px; font-size: 13px; font-weight: 700; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.thumb .pg { position: relative; display: block; width: 100%; padding: 0; border: 0; margin: 0; background: #fff; box-shadow: var(--paper-shadow); line-height: 0; border-top: 4px solid transparent; cursor: zoom-in; }
+.thumb .pg:hover { box-shadow: 0 0 0 2px var(--accent), var(--paper-shadow); }
 .thumb.g0 .pg { border-top-color: var(--accent); }
 .thumb.g1 .pg { border-top-color: #8a63d2; }
-.thumb.start .pg { box-shadow: -5px 0 0 0 var(--accent), var(--paper-shadow); }
-.thumb.g1.start .pg { box-shadow: -5px 0 0 0 #8a63d2, var(--paper-shadow); }
+.thumb.start .pg { box-shadow: -6px 0 0 0 var(--accent), var(--paper-shadow); }
+.thumb.g1.start .pg { box-shadow: -6px 0 0 0 #8a63d2, var(--paper-shadow); }
+.thumb.start .pg:hover { box-shadow: -6px 0 0 0 var(--accent), 0 0 0 2px var(--accent), var(--paper-shadow); }
+.thumb.g1.start .pg:hover { box-shadow: -6px 0 0 0 #8a63d2, 0 0 0 2px var(--accent), var(--paper-shadow); }
 .thumb.g1 .flag { color: #8a63d2; }
 .thumb canvas { display: block; width: 100%; height: 100%; }
-.thumb .ov { position: absolute; inset: 0; pointer-events: none; }
+.ov { position: absolute; inset: 0; pointer-events: none; }
+.zoomi { position: absolute; right: 6px; bottom: 6px; width: 28px; height: 28px; border-radius: 50%; background: rgba(24, 34, 48, 0.72); display: grid; place-items: center; opacity: 0; transition: opacity 0.15s; }
+.thumb .pg:hover .zoomi, .thumb .pg:focus-visible .zoomi { opacity: 1; background: var(--accent); }
+@media (hover: none) { .zoomi { opacity: 0.75; } }
+.thumbs.ts-s .zoomi { width: 22px; height: 22px; right: 4px; bottom: 4px; }
 .thumb.dropped .pg { opacity: 0.35; border-top-color: transparent; }
 .thumb.dropped .flag { color: var(--ink-2); font-weight: 600; }
 .thumb figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 6px; }
+.thumb .read { font-size: 13px; line-height: 1.35; color: var(--ink-2); overflow-wrap: anywhere; }
+.thumb .read:empty { display: none; }
+.thumb .read b { font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; color: var(--ink); background: var(--cut-soft); padding: 0 4px; border-radius: 4px; }
+.thumb .read.m b { background: rgba(255, 196, 0, 0.32); }
+.thumb .read .warnx { color: var(--warn); }
 .hl { position: absolute; background: rgba(255, 196, 0, 0.45); outline: 1.5px solid #e0a100; border-radius: 1px; }
-.area { position: absolute; border: 1.5px dashed var(--cut); }
-.thumb.start .area { border-style: solid; background: var(--cut-soft); }
+.hl.val { background: rgba(255, 196, 0, 0.16); outline-style: dashed; }
+.area { position: absolute; border: 2px dashed var(--cut); }
+.start .area, .vw-page .area { border-style: solid; }
+.start .area { background: var(--cut-soft); }
+
+dialog.viewer { width: min(1200px, calc(100vw - 16px)); height: calc(100vh - 16px); height: calc(100dvh - 16px); max-width: none; max-height: none; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); overflow: hidden; }
+dialog.viewer[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
+dialog.viewer::backdrop { background: rgba(10, 14, 22, 0.7); }
+.vw-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.vw-bar .btn-row { align-items: center; }
+.vw-bar .btn { min-width: 40px; min-height: 40px; }
+.vw-t { margin: 0; font-size: 16px; font-weight: 700; padding: 0 4px; }
+.vw-pct { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); min-width: 4.5ch; text-align: center; }
+.vw-info { margin: 0; padding: 8px 16px; font-size: 14px; color: var(--ink-2); background: var(--surface-2); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.vw-info b { color: var(--ink); font-weight: 600; }
+.vw-scroll { overflow: auto; background: var(--stage); padding: 16px; overscroll-behavior: contain; }
+.vw-page { position: relative; margin: 0 auto; background: #fff; box-shadow: var(--paper-shadow); line-height: 0; border-top: 4px solid transparent; }
+.vw-page.g0 { border-top-color: var(--accent); }
+.vw-page.g1 { border-top-color: #8a63d2; }
+.vw-page.start { box-shadow: -8px 0 0 0 var(--accent), var(--paper-shadow); }
+.vw-page.g1.start { box-shadow: -8px 0 0 0 #8a63d2, var(--paper-shadow); }
+.vw-page.dropped canvas { opacity: 0.45; }
+.vw-page canvas { display: block; width: 100%; height: 100%; }
+.vw-page .hl { outline: 2px solid #d89b00; outline-offset: 2px; }
+.vlabel {
+  position: absolute; z-index: 1; transform: translateY(calc(-100% - 7px)); max-width: 90%;
+  padding: 4px 9px; border-radius: 6px; background: #182230; color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font: 600 13px/1.3 var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vlabel.below { transform: translateY(7px); }
+.vlabel.new { background: var(--cut); color: #fff; }
 
 .dock { display: none; }
 
@@ -290,7 +351,12 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
   .dock .txt { font-weight: 600; font-size: 14px; }
 }
 @media (max-width: 560px) {
-  .thumbs { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .thumbs.ts-s { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+  .thumbs.ts-l { grid-template-columns: minmax(0, 1fr); }
+  .seg .sl { display: none; }
+  .vw-scroll { padding: 10px; }
+  .vw-bar { padding: 8px; }
   .frow { grid-template-columns: minmax(0, 1fr) auto; }
   .fnum { display: none; }
 }
@@ -411,8 +477,17 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
         <p class="hint">Click a name to change it. Clear it to go back to the automatic name.</p>
       </div>
       <div class="shead">
-        <h2 class="sh">Pages</h2>
-        <p class="hint" id="pagesHint">A coloured edge marks where each new file starts.</p>
+        <div class="shead-top">
+          <h2 class="sh">Pages</h2>
+          <div class="seg" role="radiogroup" aria-label="Page size">
+            <span class="sl" aria-hidden="true">Size</span>
+            <label><input type="radio" name="tsize" value="s"><span>Small</span></label>
+            <label><input type="radio" name="tsize" value="m"><span>Medium</span></label>
+            <label><input type="radio" name="tsize" value="l"><span>Large</span></label>
+          </div>
+        </div>
+        <ul class="legend" id="legend" aria-label="What the marks mean"></ul>
+        <p class="hint" id="pagesHint">Click any page to see it big, with the text that decided the split boxed.</p>
       </div>
       <div class="thumbs" id="thumbs"></div>
     </div>
@@ -433,6 +508,25 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
       <div class="row"><button type="button" class="btn" id="spCancel">Cancel</button><button type="button" class="btn primary" id="spOk">Use this spot</button></div>
     </div>
   </dialog>
+
+  <dialog class="viewer" id="vwDlg" aria-labelledby="vwTitle">
+    <div class="vw-bar">
+      <div class="btn-row">
+        <button type="button" class="btn small" id="vwPrev" aria-label="Previous page">&#8249; Prev</button>
+        <h2 class="vw-t" id="vwTitle">Page 1</h2>
+        <button type="button" class="btn small" id="vwNext" aria-label="Next page">Next &#8250;</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn small" id="vwOut" aria-label="Zoom out">&minus;</button>
+        <span class="vw-pct" id="vwPct" aria-live="polite">100%</span>
+        <button type="button" class="btn small" id="vwIn" aria-label="Zoom in">+</button>
+        <button type="button" class="btn small" id="vwFit">Fit</button>
+        <button type="button" class="btn small" id="vwClose">Close</button>
+      </div>
+    </div>
+    <p class="vw-info" id="vwInfo"></p>
+    <div class="vw-scroll" id="vwScroll"><div class="vw-page" id="vwPage"><canvas></canvas><div class="ov" id="vwOv"></div></div></div>
+  </dialog>
 </main>
 
 <div class="dock off" id="dock">
@@ -452,7 +546,7 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
     bytes: null, pdf: null, src: null, n: 0, name: '', isSample: false, pages: [], noText: false, blankPages: 0,
     mode: 'text', query: '', every: 1, area: null,
     regex: false, matchCase: false, role: 'start', dropSep: false, lead: 'keep', template: '{match}',
-    renames: {}, busy: false, token: 0, plan: null, thumbs: []
+    renames: {}, busy: false, token: 0, plan: null, thumbs: [], tsize: 'm'
   };
 
   if (window.pdfjsLib) { pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER; }
@@ -477,7 +571,7 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
     try {
       localStorage.setItem(KEY, JSON.stringify({
         mode: S.mode, query: S.query, every: S.every, area: S.area,
-        regex: S.regex, matchCase: S.matchCase, role: S.role, dropSep: S.dropSep, lead: S.lead, template: S.template
+        regex: S.regex, matchCase: S.matchCase, role: S.role, dropSep: S.dropSep, lead: S.lead, template: S.template, tsize: S.tsize
       }));
     } catch (e) { /* storage can be blocked; the page works without it */ }
   }
@@ -492,6 +586,7 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
     S.role = s.role === 'end' ? 'end' : 'start';
     S.lead = s.lead === 'drop' ? 'drop' : 'keep';
     if (typeof s.template === 'string' && s.template.trim()) S.template = s.template;
+    if (['s', 'm', 'l'].indexOf(s.tsize) >= 0) S.tsize = s.tsize;
     syncControls();
   })();
   function cleanEvery(v) { v = Math.round(Number(v)); return isFinite(v) && v >= 1 ? Math.min(9999, v) : 0; }
@@ -505,6 +600,8 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
     $('#optDrop').checked = S.dropSep;
     document.querySelector('input[name="lead"][value="' + S.lead + '"]').checked = true;
     $('#optTpl').value = S.template;
+    document.querySelector('input[name="tsize"][value="' + S.tsize + '"]').checked = true;
+    $('#thumbs').className = 'thumbs ts-' + S.tsize;
   }
 
   /* ---------- Reading the text layer ---------- */
@@ -586,7 +683,10 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
     }
     if (!first) return null;
     var value = S.regex ? tidy(first[1] !== undefined ? first[1] : first[0]) : valueAfter(text, first);
-    return { ranges: ranges, value: value };
+    // Where the name was read from, so the page can box it too
+    var vi = value ? text.indexOf(value, first.index) : -1, vr = null;
+    if (vi >= 0 && vi < first.index + first[0].length + 200) vr = [vi, vi + value.length];
+    return { ranges: ranges, value: value, text: first[0], vr: vr };
   }
   // The text inside the marked spot. Characters are placed evenly across each item, so a box round
   // part of a line ("Jane Smith" in "Employee: Jane Smith") reads only that part.
@@ -796,83 +896,267 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
     box.appendChild(frag);
   }
 
-  /* ---------- Page thumbnails ---------- */
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); queueThumb(+e.target.getAttribute('data-i')); } });
-  }, { rootMargin: '400px 0px' }) : null;
-  var queue = [], rendering = false;
-  function queueThumb(i) { queue.push(i); if (!rendering) pump(); }
+  /* ---------- Page cards ---------- */
+  // Cards are drawn only near the screen, at the size they are shown, and let go of when far away,
+  // so a PDF with hundreds of pages stays smooth and light on memory.
+  var ZOOM_ICO = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M10 10 L14.5 14.5 M4.5 6.5 H8.5 M6.5 4.5 V8.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var vis = {}, done = {}, queue = [], rendering = false;
+  var ioNear = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var i = +e.target.getAttribute('data-i');
+      if (e.isIntersecting) { vis[i] = 1; queueThumb(i); } else delete vis[i];
+    });
+  }, { rootMargin: '600px 0px' }) : null;
+  var ioFar = ioNear ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (!e.isIntersecting) releaseThumb(+e.target.getAttribute('data-i')); });
+  }, { rootMargin: '2400px 0px' }) : null;
+  function dpr() { return Math.min(2, window.devicePixelRatio || 1); }
+  function releaseThumb(i) {
+    var el = S.thumbs[i];
+    if (!el || !done[i]) return;
+    var cv = el.querySelector('canvas');
+    cv.width = 0; cv.height = 0; done[i] = 0;
+  }
+  function queueThumb(i) { if (queue.indexOf(i) < 0) queue.push(i); if (!rendering) pump(); }
   async function pump() {
     rendering = true;
     var token = S.token;
-    while (queue.length) {
+    while (queue.length && token === S.token) {
       var i = queue.shift(), el = S.thumbs[i];
-      if (!el || token !== S.token) break;
+      if (!el || (ioNear && !vis[i])) continue;
+      var box = el.querySelector('.pg');
+      var need = Math.min(1400, Math.round(box.clientWidth * dpr()));
+      if (!need || done[i] >= need * 0.95) continue;
       try {
         var page = await S.pdf.getPage(i + 1);
-        var vp1 = page.getViewport({ scale: 1 });
-        var dpr = Math.min(2, window.devicePixelRatio || 1);
-        var vp = page.getViewport({ scale: 170 * dpr / vp1.width });
-        var cv = el.querySelector('canvas');
+        var vp = page.getViewport({ scale: need / page.getViewport({ scale: 1 }).width });
+        var cv = document.createElement('canvas');
         cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
         await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
         page.cleanup();
+        if (token !== S.token) break;
+        box.replaceChild(cv, box.querySelector('canvas'));   // swap in whole, so a sharper redraw does not flash
+        done[i] = need;
       } catch (e) { /* a page that will not draw stays blank */ }
     }
     rendering = false;
+    if (queue.length && S.thumbs.length) pump();
   }
+  function redrawVisible() { Object.keys(vis).forEach(function (i) { queueThumb(+i); }); }
   function buildThumbs() {
     var box = $('#thumbs'), frag = document.createDocumentFragment();
-    if (io) io.disconnect();
-    queue = [];
+    if (ioNear) { ioNear.disconnect(); ioFar.disconnect(); }
+    queue = []; vis = {}; done = {};
     S.thumbs = [];
     box.innerHTML = '';
     S.pages.forEach(function (p, i) {
       var fig = document.createElement('figure');
       fig.className = 'thumb';
       fig.setAttribute('data-i', i);
-      fig.innerHTML = '<div class="flag"></div><div class="pg" style="aspect-ratio:' + p.w.toFixed(2) + ' / ' + p.h.toFixed(2) + '"><canvas></canvas><div class="ov"></div></div>' +
-        '<figcaption><span>Page ' + (i + 1) + '</span><span class="st"></span></figcaption>';
+      fig.innerHTML = '<div class="flag"></div><button type="button" class="pg" aria-label="Page ' + (i + 1) + ': open it big" style="aspect-ratio:' + p.w.toFixed(2) + ' / ' + p.h.toFixed(2) + '">' +
+        '<canvas width="0" height="0"></canvas><span class="ov"></span><span class="zoomi">' + ZOOM_ICO + '</span></button>' +
+        '<figcaption><span>Page ' + (i + 1) + '</span><span class="st"></span></figcaption><div class="read"></div>';
       S.thumbs.push(fig);
       frag.appendChild(fig);
-      if (io) io.observe(fig); else queueThumb(i);
+      if (ioNear) { ioNear.observe(fig); ioFar.observe(fig); } else queueThumb(i);
     });
     box.appendChild(frag);
   }
+  $('#thumbs').addEventListener('click', function (e) {
+    var b = e.target.closest('.pg');
+    if (b) openViewer(+b.parentNode.getAttribute('data-i'));
+  });
+  document.querySelectorAll('input[name="tsize"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      S.tsize = this.value;
+      $('#thumbs').className = 'thumbs ts-' + S.tsize;
+      saveSettings();
+      requestAnimationFrame(redrawVisible);
+    });
+  });
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { redrawVisible(); if ($('#vwDlg').open) layoutViewer(); }, 200);
+  });
   function boxStyle(x, y, w, h) {
     return 'left:' + (x * 100).toFixed(2) + '%;top:' + (y * 100).toFixed(2) + '%;width:' + (w * 100).toFixed(2) + '%;height:' + (h * 100).toFixed(2) + '%';
   }
+  // Where page i sits in the plan: its file, whether a file starts or ends there, and why.
+  function pageInfo(P, i) {
+    var r = { k: -1, start: false, end: false, dropped: !!P.dropped[i] };
+    P.files.forEach(function (f, k) {
+      var at = f.pages.indexOf(i);
+      if (at < 0) return;
+      r.k = k; r.start = at === 0 && P.files.length > 1; r.end = at === f.pages.length - 1;
+    });
+    return r;
+  }
+  // The boxes on a page: matched text in yellow, the spot in pink. "big" adds the label that says what happened.
+  function overlay(P, i, big) {
+    var html = '', p = S.pages[i], info = pageInfo(P, i), first = null, label = '', name = info.k >= 0 ? P.files[info.k].name : '';
+    if (S.mode === 'text' && P.hits[i]) {
+      var boxes = function (r, cls) {
+        p.spans.forEach(function (sp) {
+          var a = Math.max(r[0], sp.s), b = Math.min(r[1], sp.e);
+          if (a >= b) return;
+          var L = sp.e - sp.s, bx = { x: sp.x + sp.w * (a - sp.s) / L, y: sp.y, w: sp.w * (b - a) / L, h: sp.h };
+          if (!first) first = bx;
+          html += '<div class="' + cls + '" style="' + boxStyle(bx.x, bx.y, bx.w, bx.h) + '"></div>';
+        });
+      };
+      P.hits[i].ranges.forEach(function (r) { boxes(r, 'hl'); });
+      var vr = P.hits[i].vr, r0 = P.hits[i].ranges[0];
+      if (vr && (vr[0] >= r0[1] || vr[1] <= r0[0])) boxes(vr, 'hl val');
+      label = info.dropped ? 'Match found: this page is left out' : S.role === 'end' && info.end ? 'This file ends here: ' + name
+        : info.start ? 'New file starts here: ' + name : 'Match found: ' + (P.hits[i].value || P.hits[i].text);
+    } else if (S.mode === 'spot' && S.area) {
+      var A = S.area, v = P.values[i];
+      first = A;
+      html = '<div class="area" style="' + boxStyle(A.x, A.y, A.w, A.h) + '"></div>';
+      label = !v ? 'The spot is empty on this page' : info.start ? 'New file starts here: ' + name : 'Same as before: ' + v;
+    } else if (info.start) {
+      label = 'New file starts here: ' + name;
+    } else if (S.mode === 'text' && S.query.trim() && info.k >= 0 && !P.error) {
+      label = 'No match on this page, so it stays in ' + name;
+    }
+    if (!big || !label) return html;
+    var cls = 'vlabel' + (info.start && !info.dropped ? ' new' : '');
+    if (!first) return html + '<div class="' + cls + ' below" style="left:2%;top:1%">' + esc(label) + '</div>';
+    var below = first.y < 0.06, top = below ? first.y + first.h : first.y;
+    var pos = first.x > 0.55 ? 'right:' + ((1 - first.x - first.w) * 100).toFixed(2) + '%' : 'left:' + (first.x * 100).toFixed(2) + '%';
+    return html + '<div class="' + cls + (below ? ' below' : '') + '" style="' + pos + ';top:' + (top * 100).toFixed(2) + '%">' + esc(label) + '</div>';
+  }
   function paintThumbs(P) {
-    var fileOf = {}, startOf = {};
+    var fileOf = {}, startOf = {}, anyDropped = false;
     P.files.forEach(function (f, k) { f.pages.forEach(function (p) { fileOf[p] = k; }); startOf[f.pages[0]] = k; });
     S.thumbs.forEach(function (el, i) {
       var k = fileOf[i], dropped = !!P.dropped[i];
+      if (dropped) anyDropped = true;
       el.className = 'thumb' + (dropped ? ' dropped' : ' g' + (k % 2)) + (startOf[i] !== undefined ? ' start' : '');
-      var flag = el.querySelector('.flag'), st = el.querySelector('.st'), ov = el.querySelector('.ov');
+      var flag = el.querySelector('.flag'), st = el.querySelector('.st'), rd = el.querySelector('.read');
       if (dropped) { flag.textContent = 'Left out'; flag.title = ''; }
       else if (startOf[i] !== undefined && P.files.length > 1) { flag.textContent = 'File ' + (k + 1) + ' · ' + P.files[k].name; flag.title = P.files[k].name + '.pdf'; }
       else { flag.textContent = ''; flag.title = ''; }
       st.textContent = dropped ? '' : 'file ' + (k + 1);
-      var html = '', p = S.pages[i];
-      if (S.mode === 'text' && P.hits[i]) {
-        P.hits[i].ranges.forEach(function (r) {
-          p.spans.forEach(function (sp) {
-            var a = Math.max(r[0], sp.s), b = Math.min(r[1], sp.e);
-            if (a >= b) return;
-            var L = sp.e - sp.s;
-            html += '<div class="hl" style="' + boxStyle(sp.x + sp.w * (a - sp.s) / L, sp.y, sp.w * (b - a) / L, sp.h) + '"></div>';
-          });
-        });
+      el.querySelector('.ov').innerHTML = overlay(P, i, false);
+      var h = P.hits[i];
+      if (S.mode === 'text' && h) {
+        rd.className = 'read m';
+        rd.innerHTML = 'Found <b>' + esc(h.text.replace(/\s+/g, ' ')) + '</b>' + (h.value && h.value !== h.text ? ' then <b>' + esc(h.value) + '</b>' : '');
       } else if (S.mode === 'spot' && S.area) {
-        var A = S.area;
-        html = '<div class="area" style="' + boxStyle(A.x, A.y, A.w, A.h) + '"></div>';
-      }
-      ov.innerHTML = html;
+        rd.className = 'read';
+        rd.innerHTML = P.values[i] ? 'Spot reads <b>' + esc(P.values[i]) + '</b>' : '<span class="warnx">Spot is empty here</span>';
+      } else rd.innerHTML = '';
     });
-    var hint = S.mode === 'text' ? 'Matches are highlighted in yellow. A coloured edge marks where each new file starts.'
-      : S.mode === 'spot' ? 'The pink box is the spot. A coloured edge marks where each new file starts.' : 'A coloured edge marks where each new file starts.';
-    $('#pagesHint').textContent = hint;
+    var lg = '<li><span class="sw edge"></span>A new file starts on this page</li>' +
+      '<li><span class="sw top"></span><span class="sw top b"></span>The top colour changes with each file</li>';
+    if (S.mode === 'text') lg += '<li><span class="sw hlx"></span>The text that matched, and the name read after it (dashed)</li>';
+    if (S.mode === 'spot' && S.area) lg += '<li><span class="sw arx"></span>Your spot, and what it reads below each page</li>';
+    if (anyDropped) lg += '<li><span class="sw gone"></span>Left out of every file</li>';
+    $('#legend').innerHTML = lg;
+    if ($('#vwDlg').open) drawViewerMarks();
   }
+
+  /* ---------- Big page viewer ---------- */
+  var ZSTEPS = [0.5, 0.75, 1, 1.5, 2, 3, 4];
+  var VW = { i: 0, z: 1, token: 0, timer: 0, drawn: 0 };
+  function openViewer(i) {
+    if (!S.n) return;
+    VW.i = i; VW.z = 1; VW.drawn = 0;
+    var dlg = $('#vwDlg');
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    showViewerPage();
+    $('#vwClose').focus();
+  }
+  function closeViewer() { var dlg = $('#vwDlg'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  function fitWidth() {
+    var sc = $('#vwScroll'), p = S.pages[VW.i], pad = window.innerWidth <= 560 ? 20 : 32;
+    var w = sc.clientWidth - pad, h = sc.clientHeight - pad - 4;
+    return Math.max(120, Math.min(w, h * p.w / p.h));
+  }
+  function showViewerPage() {
+    var i = VW.i;
+    $('#vwTitle').textContent = 'Page ' + (i + 1) + ' of ' + S.n;
+    $('#vwPrev').disabled = i === 0;
+    $('#vwNext').disabled = i >= S.n - 1;
+    VW.drawn = 0;
+    var cv = $('#vwPage canvas'); cv.width = 0; cv.height = 0;
+    drawViewerMarks();
+    layoutViewer();
+    $('#vwScroll').scrollTop = 0; $('#vwScroll').scrollLeft = 0;
+  }
+  function drawViewerMarks() {
+    var P = S.plan, i = VW.i, info = pageInfo(P, i), f = info.k >= 0 ? P.files[info.k] : null;
+    $('#vwPage').className = 'vw-page' + (info.dropped ? ' dropped' : ' g' + (info.k % 2)) + (info.start ? ' start' : '');
+    $('#vwOv').innerHTML = overlay(P, i, true);
+    $('#vwInfo').innerHTML = !f ? 'This page is <b>left out</b> of every file.'
+      : 'In file ' + (info.k + 1) + ' of ' + P.files.length + ': <b>' + esc(f.name) + '.pdf</b> · ' + pageRange(f).toLowerCase() +
+        (info.start ? ' · <b>a new file starts on this page</b>' : '');
+  }
+  function layoutViewer() {
+    var p = S.pages[VW.i], sc = $('#vwScroll'), pg = $('#vwPage');
+    var cx = sc.scrollWidth > sc.clientWidth ? (sc.scrollLeft + sc.clientWidth / 2) / sc.scrollWidth : 0.5;
+    var cy = sc.scrollHeight > sc.clientHeight ? (sc.scrollTop + sc.clientHeight / 2) / sc.scrollHeight : 0;
+    var w = fitWidth() * VW.z;
+    pg.style.width = w + 'px';
+    pg.style.height = (w * p.h / p.w + 4) + 'px';
+    if (VW.z > 1) { sc.scrollLeft = cx * sc.scrollWidth - sc.clientWidth / 2; if (cy) sc.scrollTop = cy * sc.scrollHeight - sc.clientHeight / 2; }
+    $('#vwPct').textContent = Math.round(VW.z * 100) + '%';
+    $('#vwOut').disabled = VW.z <= ZSTEPS[0];
+    $('#vwIn').disabled = VW.z >= ZSTEPS[ZSTEPS.length - 1];
+    clearTimeout(VW.timer);
+    VW.timer = setTimeout(renderViewer, VW.drawn ? 150 : 0);
+  }
+  async function renderViewer() {
+    var i = VW.i, token = ++VW.token, pg = $('#vwPage');
+    var cssW = pg.clientWidth, px = cssW * dpr(), p = S.pages[i];
+    px = Math.min(px, 4096, Math.sqrt(16e6 * p.w / p.h));    // stay inside what browsers allow for one canvas
+    if (VW.drawn && Math.abs(VW.drawn - px) < 2) return;
+    try {
+      var page = await S.pdf.getPage(i + 1);
+      var vp = page.getViewport({ scale: px / p.w });
+      var cv = document.createElement('canvas');
+      cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+      if (token !== VW.token || i !== VW.i) return;
+      pg.replaceChild(cv, pg.querySelector('canvas'));
+      VW.drawn = px;
+    } catch (e) { /* leave it blank */ }
+  }
+  function zoomBy(dir) {
+    var k = ZSTEPS.indexOf(VW.z);
+    k = clamp(k + dir, 0, ZSTEPS.length - 1);
+    if (ZSTEPS[k] === VW.z) return;
+    VW.z = ZSTEPS[k];
+    layoutViewer();
+  }
+  function goPage(d) { var j = clamp(VW.i + d, 0, S.n - 1); if (j !== VW.i) { VW.i = j; showViewerPage(); } }
+  $('#vwPrev').addEventListener('click', function () { goPage(-1); });
+  $('#vwNext').addEventListener('click', function () { goPage(1); });
+  $('#vwIn').addEventListener('click', function () { zoomBy(1); });
+  $('#vwOut').addEventListener('click', function () { zoomBy(-1); });
+  $('#vwFit').addEventListener('click', function () { VW.z = 1; layoutViewer(); });
+  $('#vwClose').addEventListener('click', closeViewer);
+  $('#vwDlg').addEventListener('click', function (e) { if (e.target === this) closeViewer(); });
+  $('#vwDlg').addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, select, textarea')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goPage(-1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goPage(1); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomBy(1); }
+    else if (e.key === '-') { e.preventDefault(); zoomBy(-1); }
+    else if (e.key === '0') { e.preventDefault(); VW.z = 1; layoutViewer(); }
+  });
+  // Ctrl + scroll wheel, and pinch on a trackpad, zoom the page
+  var wheelAt = 0;
+  $('#vwScroll').addEventListener('wheel', function (e) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    if (Date.now() - wheelAt < 180) return;
+    wheelAt = Date.now();
+    zoomBy(e.deltaY < 0 ? 1 : -1);
+  }, { passive: false });
+  $('#vwDlg').addEventListener('close', function () { var cv = $('#vwPage canvas'); cv.width = 0; cv.height = 0; VW.drawn = 0; });
 
   /* ---------- Choosing the spot ---------- */
   var SP = { page: 0, rect: null, scale: 1, drag: null, token: 0 };
@@ -1187,43 +1471,217 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
   }
 
   /* ---------- Samples ---------- */
-  // Small made-up documents, so the page can be tried before opening a real file.
+  // Made-up documents, so the page can be tried before opening a real file. Every company, person,
+  // address and number in them is invented: .example web addresses and 555 phone numbers.
+  var SAMPLE_SPOT = { x: 0.1, y: 0.138, w: 0.36, h: 0.03, page: 0 };   // the employee name on the sample payslips
+  function money(c) {
+    var s = (Math.round(c) / 100).toFixed(2).split('.');
+    return '$' + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + s[1];
+  }
+  function seeded(n) { return function () { n = (n * 16807) % 2147483647; return (n - 1) / 2147483646; }; }
   async function makeSample(kind) {
     var L = PDFLib, doc = await L.PDFDocument.create();
     var font = await doc.embedFont(L.StandardFonts.Helvetica), bold = await doc.embedFont(L.StandardFonts.HelveticaBold);
-    var ink = L.rgb(0.09, 0.13, 0.19), soft = L.rgb(0.8, 0.83, 0.87), teal = L.rgb(0.05, 0.45, 0.56);
-    function lines(p, y0, count) { for (var l = 0; l < count; l++) p.drawRectangle({ x: 56, y: y0 - l * 22, width: l % 4 === 3 ? 260 : 500, height: 7, color: soft }); }
+    var ink = L.rgb(0.09, 0.13, 0.19), grey = L.rgb(0.42, 0.46, 0.53), rule = L.rgb(0.82, 0.85, 0.89), band = L.rgb(0.95, 0.96, 0.975), white = L.rgb(1, 1, 1);
+    function T(p, s, x, y, size, o) {
+      o = o || {};
+      var f = o.bold ? bold : font, w = f.widthOfTextAtSize(s, size);
+      p.drawText(s, { x: o.right ? x - w : o.center ? x - w / 2 : x, y: y, size: size, font: f, color: o.color || ink });
+      return w;
+    }
+    function hr(p, x1, x2, y, c, t) { p.drawLine({ start: { x: x1, y: y }, end: { x: x2, y: y }, thickness: t || 0.8, color: c || rule }); }
+    doc.setTitle(kind === 'invoices' ? 'Sample invoices (made up)' : 'Sample payslips (made up)');
+    doc.setAuthor('Verbose Studio sample');
+
     if (kind === 'invoices') {
-      var inv = [['10482', 'Northwind Traders', 2], ['10483', 'Blue Harbor Cafe', 1], ['10484', 'Maple & Pine Ltd', 3], ['10485', 'Okafor Studio', 1]];
-      inv.forEach(function (v) {
-        for (var pn = 1; pn <= v[2]; pn++) {
-          var p = doc.addPage([612, 792]);
-          p.drawRectangle({ x: 0, y: 742, width: 612, height: 50, color: teal });
-          p.drawText('Acme Supplies', { x: 56, y: 760, size: 18, font: bold, color: L.rgb(1, 1, 1) });
-          if (pn === 1) {
-            p.drawText('INVOICE', { x: 56, y: 690, size: 26, font: bold, color: ink });
-            p.drawText('Invoice #', { x: 56, y: 660, size: 12, font: bold, color: ink });
-            p.drawText('INV-' + v[0], { x: 120, y: 660, size: 12, font: font, color: ink });
-            p.drawText('Bill to: ' + v[1], { x: 56, y: 640, size: 12, font: font, color: ink });
-            lines(p, 590, 14);
-          } else {
-            p.drawText('INV-' + v[0] + ' continued', { x: 56, y: 700, size: 12, font: font, color: ink });
-            lines(p, 660, 18);
-          }
-          p.drawText('Page ' + pn + ' of ' + v[2], { x: 500, y: 40, size: 10, font: font, color: ink });
+      var teal = L.rgb(0.05, 0.45, 0.56), gold = L.rgb(0.96, 0.71, 0.0), W = 612, R = 558;
+      var CAT = [
+        ['A4 copier paper, 80 gsm, box of 5 reams', 3450], ['Recycled kraft envelopes, C5, pack of 250', 2195], ['Ballpoint pens, blue, box of 50', 1240],
+        ['Spiral notebooks, A5 ruled', 389], ['Card stock, 300 gsm, 100 sheets', 1875], ['Sticky notes, 76 x 76 mm, 12 pads', 640],
+        ['Lever arch files, assorted colours', 455], ['Printed letterheads, two colour, 500', 8900], ['Business cards, matte, 1,000', 5400],
+        ['Shipping labels, 99 x 38 mm, 500', 1590], ['Gift wrap roll, botanical print', 725], ['Paper bags with handles, medium, 100', 3860],
+        ['Receipt rolls, 80 mm, box of 20', 2475], ['Highlighters, assorted, pack of 6', 530], ['Desk calendar 2027', 1150],
+        ['Tissue paper, acid-free, 480 sheets', 2990], ['Sketchbooks, A4, 120 gsm', 845], ['Archive boxes, flat-packed, 10', 2650],
+        ['Rubber stamp, custom logo', 3200], ['Window envelopes, DL, pack of 500', 2780]
+      ];
+      var INV = [
+        ['10482', 'Bluebell Bakery Ltd', 'Mara Quinlan', '3 Crumb Court', 'Brookvale, Exampleshire 00001', '02 Mar 2026', 6],
+        ['10483', 'Copperleaf Books', 'Desmond Hart', '77 Quire Street', 'Lowmere, Exampleshire 00014', '04 Mar 2026', 31],
+        ['10484', 'Okafor & Lin Architects', 'Ada Okafor', 'Studio 5, The Old Mill', 'Brookvale, Exampleshire 00003', '09 Mar 2026', 5],
+        ['10485', 'Tidewater Rowing Club', 'Finn Calloway', 'Boathouse Lane', 'Saltby, Exampleshire 00022', '11 Mar 2026', 58],
+        ['10486', 'Marigold Events Co.', 'June Abernathy', '12 Festival Walk', 'Lowmere, Exampleshire 00015', '16 Mar 2026', 8],
+        ['10487', 'Pinecrest Hotel', 'Oskar Lindqvist', '1 Ridge Road', 'Highfold, Exampleshire 00031', '20 Mar 2026', 27]
+      ];
+      var rnd = seeded(10482);
+      function head(p) {
+        p.drawCircle({ x: 72, y: 739, size: 17, color: teal });
+        p.drawCircle({ x: 83, y: 750, size: 6, color: gold });
+        T(p, 'F', 72, 732.5, 19, { bold: true, color: white, center: true });
+        T(p, 'Fernhollow Paper Co.', 98, 742, 15, { bold: true });
+        T(p, '48 Lantern Row, Brookvale, Exampleshire 00000', 98, 729, 8.5, { color: grey });
+        T(p, '(555) 010-4821  ·  billing@fernhollow.example', 98, 718, 8.5, { color: grey });
+      }
+      function foot(p, pn, pages) {
+        hr(p, 54, R, 58);
+        T(p, 'Fernhollow Paper Co.  ·  Sample document: every name, address and number is made up.', 54, 44, 7.5, { color: grey });
+        T(p, 'Page ' + pn + ' of ' + pages, R, 44, 8.5, { right: true, bold: true });
+      }
+      function tableHead(p, y) {
+        p.drawRectangle({ x: 54, y: y - 6, width: R - 54, height: 20, color: teal });
+        T(p, 'Description', 62, y, 9, { bold: true, color: white });
+        T(p, 'Qty', 372, y, 9, { bold: true, color: white, right: true });
+        T(p, 'Unit price', 462, y, 9, { bold: true, color: white, right: true });
+        T(p, 'Amount', R - 8, y, 9, { bold: true, color: white, right: true });
+      }
+      INV.forEach(function (v) {
+        var items = [], sub = 0;
+        for (var j = 0; j < v[6]; j++) {
+          var c = CAT[(j * 7 + +v[0]) % CAT.length], q = 1 + Math.floor(rnd() * (c[1] > 5000 ? 3 : 18));
+          items.push([c[0] + (j >= CAT.length ? ', reorder' : ''), q, c[1], q * c[1]]);
+          sub += q * c[1];
         }
+        // Split the rows over pages: the totals and payment terms need room on the last page
+        var chunks = [], left = items.slice();
+        while (true) {
+          var firstPg = !chunks.length, capLast = firstPg ? 14 : 19, cap = firstPg ? 22 : 27;
+          if (left.length <= capLast) { chunks.push(left); break; }
+          chunks.push(left.splice(0, Math.min(cap, left.length - 1)));
+        }
+        var pages = chunks.length;
+        chunks.forEach(function (rows, ci) {
+          var p = doc.addPage([W, 792]), pn = ci + 1, y;
+          head(p);
+          if (pn === 1) {
+            T(p, 'INVOICE', R, 734, 26, { bold: true, color: teal, right: true });
+            T(p, 'BILL TO', 54, 676, 8, { bold: true, color: grey });
+            T(p, v[1], 54, 660, 12, { bold: true });
+            T(p, 'Attn: ' + v[2], 54, 646, 10);
+            T(p, v[3], 54, 633, 10);
+            T(p, v[4], 54, 620, 10);
+            p.drawRectangle({ x: 330, y: 610, width: R - 330, height: 78, color: band });
+            T(p, 'Invoice #', 342, 668, 10, { bold: true, color: grey });
+            T(p, 'INV-' + v[0], R - 12, 668, 14, { bold: true, color: teal, right: true });
+            T(p, 'Invoice date', 342, 646, 10, { color: grey });
+            T(p, v[5], R - 12, 646, 10, { right: true });
+            var d = new Date(Date.UTC(2026, 2, +v[5].slice(0, 2) + 30));
+            var due = String(d.getUTCDate()).padStart(2, '0') + ' ' + ['Jan', 'Feb', 'Mar', 'Apr'][d.getUTCMonth()] + ' 2026';
+            T(p, 'Due date', 342, 626, 10, { color: grey });
+            T(p, due, R - 12, 626, 10, { bold: true, right: true });
+            v.due = due;
+            y = 584;
+          } else {
+            T(p, 'Continued  ·  Page ' + pn + ' of ' + pages, R, 740, 13, { bold: true, color: teal, right: true });
+            T(p, 'Ref ' + v[0] + '  ·  ' + v[1], R, 724, 9, { color: grey, right: true });
+            y = 684;
+          }
+          tableHead(p, y);
+          y -= 22;
+          rows.forEach(function (r, ri) {
+            if (ri % 2) p.drawRectangle({ x: 54, y: y - 6, width: R - 54, height: 19, color: band });
+            T(p, r[0], 62, y, 9.5);
+            T(p, String(r[1]), 372, y, 9.5, { right: true });
+            T(p, money(r[2]), 462, y, 9.5, { right: true });
+            T(p, money(r[3]), R - 8, y, 9.5, { right: true });
+            y -= 19;
+          });
+          hr(p, 54, R, y + 12);
+          if (pn === pages) {
+            var tax = Math.round(sub * 0.0825);
+            y -= 10;
+            T(p, 'Subtotal', 404, y, 10, { color: grey }); T(p, money(sub), R - 8, y, 10, { right: true }); y -= 17;
+            T(p, 'Sales tax (8.25%)', 404, y, 10, { color: grey }); T(p, money(tax), R - 8, y, 10, { right: true }); y -= 10;
+            p.drawRectangle({ x: 396, y: y - 22, width: R - 396, height: 24, color: teal });
+            T(p, 'Total due', 404, y - 14, 11, { bold: true, color: white }); T(p, money(sub + tax), R - 8, y - 14, 12, { bold: true, color: white, right: true });
+            y -= 60;
+            T(p, 'Payment terms', 54, y, 10, { bold: true }); y -= 14;
+            T(p, 'Net 30 days. Please pay by ' + v.due + ' and quote reference ' + v[0] + ' with your payment.', 54, y, 9.5); y -= 13;
+            T(p, 'Bank transfer to Example Bank, account 0000 1111 2222, sort code 00-00-00. Late payments may incur a 1.5% monthly fee.', 54, y, 9.5, { color: grey }); y -= 22;
+            T(p, 'Thank you for your business!', 54, y, 10, { bold: true, color: teal });
+          } else {
+            T(p, 'Continued on page ' + (pn + 1), R - 8, y - 4, 9, { color: grey, right: true });
+          }
+          foot(p, pn, pages);
+        });
       });
     } else {
-      var who = [['Jane Smith', 1], ['Ali Hassan', 2], ['Maria Garcia', 1], ['Tom Lee', 1], ['Priya Patel', 1]];
-      who.forEach(function (v) {
-        for (var pn = 1; pn <= v[1]; pn++) {
-          var p = doc.addPage([595.28, 841.89]);
-          p.drawText('Payslip', { x: 56, y: 770, size: 24, font: bold, color: teal });
-          p.drawText('Pay period: March 2026', { x: 56, y: 745, size: 11, font: font, color: ink });
-          p.drawText('Employee:', { x: 330, y: 770, size: 11, font: bold, color: ink });
-          p.drawText(v[0], { x: 400, y: 770, size: 11, font: font, color: ink });
-          lines(p, 690, pn === 1 ? 16 : 8);
-          p.drawText('Page ' + pn, { x: 500, y: 40, size: 10, font: font, color: ink });
+      var plum = L.rgb(0.29, 0.25, 0.6), mint = L.rgb(0.16, 0.66, 0.55), PW = 595.28, PR = 549, top = 841.89;
+      var WHO = [
+        ['Avery Quill', 'E-1042', 'Design', 4150, 0, 2],
+        ['Rowan Ellis', 'E-1057', 'Assembly', 3320, 7.5, 2],
+        ['Samira Okafor', 'E-1063', 'Firmware', 5280, 0, 1],
+        ['Theo Marchetti', 'E-1071', 'Logistics', 3010, 12, 2],
+        ['Priya Nandakumar', 'E-1088', 'Quality', 4475, 3, 1],
+        ['Lena Park', 'E-1094', 'Sales', 3890, 0, 1]
+      ];
+      // The sample spot must cover the name, so both use these numbers
+      var NAME_X = SAMPLE_SPOT.x * PW + 6, NAME_Y = top - (SAMPLE_SPOT.y + 0.0215) * top;
+      function slipHead(p, v, pn, pages) {
+        p.drawRectangle({ x: 46, y: 770, width: 30, height: 30, color: plum });
+        p.drawCircle({ x: 70, y: 794, size: 8, color: mint });
+        T(p, 'L', 61, 777, 18, { bold: true, color: white, center: true });
+        T(p, 'Larkspur Robotics Ltd', 86, 787, 14, { bold: true });
+        T(p, 'Unit 9, Imaginary Business Park, Exampleton EX0 0AA  ·  payroll@larkspur.example', 86, 774, 8, { color: grey });
+        T(p, pn === 1 ? 'PAYSLIP' : 'PAYSLIP, CONTINUED', PR, 780, pn === 1 ? 22 : 13, { bold: true, color: plum, right: true });
+        p.drawRectangle({ x: 46, y: 672, width: PR - 46, height: 82, color: band });
+        T(p, 'EMPLOYEE', NAME_X, NAME_Y + 17, 7.5, { bold: true, color: grey });
+        T(p, v[0], NAME_X, NAME_Y, 14, { bold: true });
+        T(p, 'Employee ID  ' + v[1] + '   ·   ' + v[2], NAME_X, NAME_Y - 22, 9.5, { color: grey });
+        [['Pay period', '1 - 31 March 2026'], ['Pay date', '31 March 2026'], ['Pay method', 'Bank transfer']].forEach(function (r, k) {
+          T(p, r[0], 330, 735 - k * 18, 9.5, { color: grey });
+          T(p, r[1], PR - 12, 735 - k * 18, 9.5, { right: true, bold: k === 0 });
+        });
+        hr(p, 46, PR, 50);
+        T(p, 'Larkspur Robotics Ltd  ·  Sample document: every name, ID and number is made up.', 46, 36, 7.5, { color: grey });
+        T(p, 'Page ' + pn + ' of ' + pages, PR, 36, 8.5, { right: true, bold: true });
+      }
+      function table(p, x, w, y, title, cols, rows, total) {
+        p.drawRectangle({ x: x, y: y - 6, width: w, height: 20, color: plum });
+        T(p, title, x + 8, y, 9.5, { bold: true, color: white });
+        cols.forEach(function (c) { T(p, c[0], x + c[1], y, 8.5, { bold: true, color: white, right: true }); });
+        y -= 21;
+        rows.forEach(function (r, ri) {
+          if (ri % 2) p.drawRectangle({ x: x, y: y - 6, width: w, height: 18, color: band });
+          T(p, r[0], x + 8, y, 9.5);
+          r.slice(1).forEach(function (c, k) { T(p, c, x + cols[k][1], y, 9.5, { right: true }); });
+          y -= 18;
+        });
+        hr(p, x, x + w, y + 11, grey, 0.8);
+        T(p, total[0], x + 8, y - 4, 9.5, { bold: true });
+        T(p, total[1], x + w - 8, y - 4, 9.5, { bold: true, right: true });
+        return y - 4;
+      }
+      WHO.forEach(function (v) {
+        var base = v[3] * 100, ot = Math.round(v[4] * (v[3] / 160) * 1.5 * 100), allow = v[2] === 'Assembly' || v[2] === 'Logistics' ? 18000 : 0;
+        var bonus = v[2] === 'Sales' ? 42500 : 0, gross = base + ot + allow + bonus;
+        var tax = Math.round(gross * 0.18), soc = Math.round(gross * 0.062), pen = Math.round(base * 0.05), club = 1500, ded = tax + soc + pen + club;
+        var earn = [['Basic salary', '160.0', money(base / 160), money(base)]];
+        if (ot) earn.push(['Overtime (time and a half)', v[4].toFixed(1), money(v[3] / 160 * 150), money(ot)]);
+        if (allow) earn.push(['Shift allowance', '', '', money(allow)]);
+        if (bonus) earn.push(['Quarterly sales bonus', '', '', money(bonus)]);
+        var deds = [['Income tax', money(tax)], ['Social insurance', money(soc)], ['Pension (5%)', money(pen)], ['Sports and social club', money(club)]];
+        for (var pn = 1; pn <= v[5]; pn++) {
+          var p = doc.addPage([PW, top]);
+          slipHead(p, v, pn, v[5]);
+          if (pn === 1) {
+            var y1 = table(p, 46, PR - 46, 640, 'Earnings', [['Hours', 330], ['Rate', 410], ['Amount', PR - 46 - 8]], earn, ['Total earnings', money(gross)]);
+            var y2 = table(p, 46, PR - 46, y1 - 34, 'Deductions', [['Amount', PR - 46 - 8]], deds, ['Total deductions', money(ded)]);
+            var ny = y2 - 54;
+            p.drawRectangle({ x: 300, y: ny - 12, width: PR - 300, height: 40, color: mint });
+            T(p, 'NET PAY', 314, ny + 4, 11, { bold: true, color: white });
+            T(p, money(gross - ded), PR - 14, ny + 1, 18, { bold: true, color: white, right: true });
+            T(p, 'Paid to account ending 0000', 46, ny + 10, 9.5, { color: grey });
+            T(p, 'Questions? Write to payroll@larkspur.example', 46, ny - 6, 9.5, { color: grey });
+            if (v[5] > 1) T(p, 'Year-to-date totals continue on page 2', 46, ny - 40, 9, { color: grey });
+          } else {
+            var months = [['January 2026'], ['February 2026'], ['March 2026']].map(function (m, k) {
+              var g = gross - (2 - k) * 2300, d = Math.round(g * (ded / gross));
+              return [m[0], money(g), money(d), money(g - d)];
+            });
+            var ytd = months.reduce(function (a, m, k) { var g = gross - (2 - k) * 2300; return a + g; }, 0);
+            var yy = table(p, 46, PR - 46, 640, 'Year to date', [['Gross', 300], ['Deductions', 400], ['Net', PR - 46 - 8]], months, ['Gross pay so far this year', money(ytd)]);
+            yy = table(p, 46, PR - 46, yy - 34, 'Leave', [['Days', PR - 46 - 8]], [['Annual leave allowance', '25.0'], ['Taken this year', '4.5'], ['Left to take', '20.5']], ['Carried over from 2025', '2.0']);
+            T(p, 'Your pension provider: Example Pension Trust, member number 0000-' + v[1].slice(2), 46, yy - 40, 9.5, { color: grey });
+          }
         }
       });
     }
@@ -1235,7 +1693,7 @@ dialog.spot::backdrop { background: rgba(10, 14, 22, 0.6); }
     try {
       var bytes = await makeSample(kind);
       if (kind === 'invoices') { S.mode = 'text'; if (!S.query) S.query = 'Invoice #'; }
-      else { S.mode = 'spot'; S.area = { x: 0.66, y: 0.07, w: 0.3, h: 0.03, page: 0 }; }
+      else { S.mode = 'spot'; S.area = { x: SAMPLE_SPOT.x, y: SAMPLE_SPOT.y, w: SAMPLE_SPOT.w, h: SAMPLE_SPOT.h, page: 0 }; }
       syncControls(); saveSettings();
       await loadBytes(new Uint8Array(bytes), kind === 'invoices' ? 'sample-invoices.pdf' : 'sample-payslips.pdf', true);
     } catch (err) { fail(err); }

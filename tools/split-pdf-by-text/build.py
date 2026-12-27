@@ -303,7 +303,7 @@ HOME_BELOW = """
 <section class="sec" aria-labelledby="howto">
   <h2 id="howto">How to split a PDF by text</h2>
   <ol class="steps">
-    <li><b>Drop your PDF</b> on the box above, or click Choose a PDF. The pages appear as small pictures.</li>
+    <li><b>Drop your PDF</b> on the box above, or click Choose a PDF. The pages appear as pictures you can click to see big.</li>
     <li><b>Answer one question:</b> where should each new file start? Pick <b>When this text appears</b> and type the text, such as Invoice #. Or pick <b>When the text in a spot changes</b> and mark the spot, or <b>Every N pages</b>.</li>
     <li><b>Check the list</b> of files to be created. It updates as you type, with page ranges, page counts and names.</li>
     <li><b>Rename</b> any file by clicking its name, if you like.</li>
@@ -362,7 +362,7 @@ HOWTO = """
 <section class="page-hero"><h1>How to split a PDF by text</h1><p>From one long PDF to a zip of neatly named files, in four steps.</p></section>
 <div class="prose">
   <h2>1. Open your PDF</h2>
-  <p>On the <a href="index.html#tool">tool page</a>, drop the PDF on the box or click <b>Choose a PDF</b>. The tool reads the text on every page; for a long PDF a progress bar shows how far it has got. Then the pages appear as small pictures. No PDF to hand? Click one of the samples to see how it works.</p>
+  <p>On the <a href="index.html#tool">tool page</a>, drop the PDF on the box or click <b>Choose a PDF</b>. The tool reads the text on every page; for a long PDF a progress bar shows how far it has got. Then the pages appear as pictures. Use Small, Medium or Large above them to change their size. No PDF to hand? Click one of the samples to see how it works.</p>
   <h2>2. Choose where each new file starts</h2>
   <ul>
     <li><b>When this text appears.</b> Type text that is on the first page of each document and nowhere else, such as <b>Invoice #</b>, <b>Order number</b> or <b>Dear</b>. Matches are highlighted in yellow on the pages as you type. Capital letters and spaces do not need to match exactly.</li>
@@ -370,7 +370,7 @@ HOWTO = """
     <li><b>Every N pages.</b> Type how many pages go in each file. This works for any PDF, scanned or not.</li>
   </ul>
   <h2>3. Check the list and the names</h2>
-  <p>The list above the pages shows every file that will be made: its name, which pages it holds and how many. It changes as soon as you change a setting. On the pages, a coloured edge marks the first page of each file.</p>
+  <p>The list above the pages shows every file that will be made: its name, which pages it holds and how many. It changes as soon as you change a setting. On the pages, a coloured edge marks the first page of each file, and the text under each page says what was found there. Click any page to open it big: the text that decided the split is boxed and labelled, for example <b>New file starts here: INV-10483</b>. Zoom with the + and − buttons, and use Prev and Next or the arrow keys to move between pages.</p>
   <p>Names come from the text: with <b>Invoice #</b> and a page that says <b>Invoice # INV-10482</b>, the file is called <b>INV-10482.pdf</b>. If you type the start of the number itself, like <b>INV-</b>, the whole number is used. Characters that are not allowed in file names, like / or :, are replaced with a dash, and if two files would get the same name, the second gets -2 on the end. Click a name to change it; clear it to go back to the automatic one.</p>
   <h2>4. Download</h2>
   <p>Click <b>Download all (zip)</b> to get every file in one zip, or use the <b>Download</b> button next to a file to get just that one. Open the zip with your computer's built-in tools: double-click it on a Mac, or right-click and choose Extract All on Windows.</p>
