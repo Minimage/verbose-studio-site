@@ -209,6 +209,8 @@ button, input, select { font: inherit; color: inherit; }
 }
 .safe { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 13px; color: var(--ok); font-weight: 600; }
 .safe svg { flex: none; }
+.try { margin: 0; font-size: 14px; color: var(--ink-2); }
+.sample-note { margin: 0 0 4px; padding: 6px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--ink); font-size: 14px; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -294,7 +296,7 @@ button, input, select { font: inherit; color: inherit; }
 .drop h2 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
 .drop p { margin: 0; color: var(--ink-2); max-width: 44ch; }
 .drop .or { font-size: 14px; }
-.drop .linkish { font: inherit; font-size: 14px; border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.linkish { font: inherit; font-size: 14px; border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .drop-ico { width: 72px; height: 72px; }
 .drop .safe { color: var(--ok); }
 
@@ -481,11 +483,13 @@ dialog.contact::backdrop { background: rgba(10, 14, 22, 0.55); }
       <div class="btn-row">
         <label class="btn small" for="fileInput">Open another PDF…</label>
       </div>
+      <p class="try">Or try a sample: <button type="button" class="linkish" data-sample="invoices">invoices</button> or <button type="button" class="linkish" data-sample="payslips">payslips</button></p>
       <p class="safe"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L14 3.5 V8 C14 11.5 11.4 14 8 15 C4.6 14 2 11.5 2 8 V3.5 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.2 8.2 L7.2 10.2 L10.9 6.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Your files never leave your computer.</p>
     </div>
 
     <fieldset class="group" id="modeGroup">
       <legend class="q">Where should each new file start?</legend>
+      <p class="sample-note" id="sampleNote" hidden></p>
 
       <label class="choice"><input type="radio" name="mode" value="text">
         <span class="ct">When this text appears</span><span class="cd">Text on the first page of each document, like an invoice number label.</span></label>
@@ -551,7 +555,7 @@ dialog.contact::backdrop { background: rgba(10, 14, 22, 0.55); }
 
     <div class="progress" id="progress" hidden><progress id="progBar" max="1" value="0"></progress><span id="progTxt"></span></div>
     <p class="status" id="status" role="status"></p>
-    <p class="hint">Your choices are remembered in this browser.</p>
+    <p class="hint">Advanced options are remembered in this browser. The text to look for is not.</p>
   </aside>
 
   <section class="stage" id="stage" aria-label="Your PDF">
@@ -561,7 +565,7 @@ dialog.contact::backdrop { background: rgba(10, 14, 22, 0.55); }
       <p>It splits into separate files wherever your chosen text appears, and names each one for you.</p>
       <label class="btn primary big" for="fileInput">Choose a PDF</label>
       <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
-      <p class="or">No PDF handy? Try a sample: <button type="button" class="linkish" id="sampleInv">invoices</button> or <button type="button" class="linkish" id="samplePay">payslips</button></p>
+      <p class="or">No PDF handy? Try a sample: <button type="button" class="linkish" id="sampleInv" data-sample="invoices">invoices</button> or <button type="button" class="linkish" id="samplePay" data-sample="payslips">payslips</button></p>
       <p class="safe"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L14 3.5 V8 C14 11.5 11.4 14 8 15 C4.6 14 2 11.5 2 8 V3.5 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5.2 8.2 L7.2 10.2 L10.9 6.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Your files never leave your computer.</p>
       <div class="progress" id="progress0" hidden><progress id="progBar0" max="1" value="0"></progress><span id="progTxt0"></span></div>
       <p class="status" id="status0" role="status"></p>
@@ -746,28 +750,50 @@ dialog.contact::backdrop { background: rgba(10, 14, 22, 0.55); }
   }
 
   /* ---------- Settings ---------- */
+  // Only the advanced options, pages-per-file and preview size are remembered. Where to split (mode, the
+  // text to look for, the spot) starts fresh with every PDF: a sample loads its own, your own PDF starts empty.
   function saveSettings() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
-        mode: S.mode, query: S.query, every: S.every, area: S.area,
+        every: S.every,
         regex: S.regex, matchCase: S.matchCase, role: S.role, dropSep: S.dropSep, lead: S.lead, template: S.template, tsize: S.tsize
       }));
     } catch (e) { /* storage can be blocked; the page works without it */ }
   }
-  (function () {
+  function loadSettings() {
     var s = {};
     try { s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
-    if (['text', 'spot', 'every'].indexOf(s.mode) >= 0) S.mode = s.mode;
-    if (typeof s.query === 'string') S.query = s.query;
     S.every = cleanEvery(s.every) || 1;
-    if (s.area && isFinite(s.area.x) && isFinite(s.area.w) && s.area.w > 0 && s.area.h > 0) S.area = s.area;
     S.regex = !!s.regex; S.matchCase = !!s.matchCase; S.dropSep = !!s.dropSep;
     S.role = s.role === 'end' ? 'end' : 'start';
     S.lead = s.lead === 'drop' ? 'drop' : 'keep';
     if (typeof s.template === 'string' && s.template.trim()) S.template = s.template;
     if (['s', 'm', 'l'].indexOf(s.tsize) >= 0) S.tsize = s.tsize;
+    return s;
+  }
+  (function () {
+    var s = loadSettings();
+    // Earlier versions saved the search text and spot; drop them from storage
+    if ('query' in s || 'area' in s || 'mode' in s) saveSettings();
     syncControls();
   })();
+  // Where each new file starts when a PDF opens. Samples get settings that suit them (SAMPLE_SPOT is below,
+  // next to the payslip drawing); your own PDF starts empty with your remembered advanced options.
+  function applyStart(kind) {
+    S.renames = {};
+    if (kind === 'invoices' || kind === 'payslips') {
+      Object.keys(DEFAULTS).forEach(function (k) { S[k] = DEFAULTS[k]; });
+    } else {
+      loadSettings();
+    }
+    if (kind === 'invoices') { S.mode = 'text'; S.query = 'Invoice #'; S.area = null; }
+    else if (kind === 'payslips') { S.mode = 'spot'; S.query = ''; S.area = { x: SAMPLE_SPOT.x, y: SAMPLE_SPOT.y, w: SAMPLE_SPOT.w, h: SAMPLE_SPOT.h, page: 0 }; }
+    else { S.mode = 'text'; S.query = ''; S.area = null; }
+    var note = $('#sampleNote');
+    note.hidden = !kind;
+    note.textContent = kind ? 'Sample settings for ' + kind + '. Try changing them.' : '';
+    syncControls();
+  }
   function cleanEvery(v) { v = Math.round(Number(v)); return isFinite(v) && v >= 1 ? Math.min(9999, v) : 0; }
   function syncControls() {
     document.querySelector('input[name="mode"][value="' + S.mode + '"]').checked = true;
@@ -1492,7 +1518,8 @@ dialog.contact::backdrop { background: rgba(10, 14, 22, 0.55); }
     $('#work').hidden = !on;
     $('#dock').classList.toggle('off', !on);
   }
-  async function loadBytes(bytes, name, isSample) {
+  async function loadBytes(bytes, name, sample) {
+    var isSample = !!sample;
     var token = ++S.token, src;
     progress(0, 'Opening ' + name + '…');
     try {
@@ -1511,7 +1538,8 @@ dialog.contact::backdrop { background: rgba(10, 14, 22, 0.55); }
     try { var form = src.getForm(); if (form.getFields().length) form.flatten(); } catch (e) { /* keep going without */ }
     if (S.pdf) { try { S.pdf.destroy(); } catch (e) {} }
     S.pdf = pdf; S.src = src; S.bytes = bytes; S.n = pdf.numPages; S.name = name; S.isSample = isSample;
-    S.pages = pages; S.renames = {};
+    S.pages = pages;
+    applyStart(sample);
     S.blankPages = pages.filter(function (p) { return !p.chars; }).length;
     S.noText = S.blankPages === S.n;
     var modeIn = document.querySelectorAll('input[name="mode"]');
@@ -1543,7 +1571,7 @@ dialog.contact::backdrop { background: rgba(10, 14, 22, 0.55); }
     setStatus('');
     try {
       var buf = new Uint8Array(await file.arrayBuffer());
-      await loadBytes(buf, file.name, false);
+      await loadBytes(buf, file.name, '');
     } catch (err) { fail(err); }
     S.busy = false;
   }
@@ -1871,15 +1899,13 @@ dialog.contact::backdrop { background: rgba(10, 14, 22, 0.55); }
     S.busy = true;
     try {
       var bytes = await makeSample(kind);
-      if (kind === 'invoices') { S.mode = 'text'; if (!S.query) S.query = 'Invoice #'; }
-      else { S.mode = 'spot'; S.area = { x: SAMPLE_SPOT.x, y: SAMPLE_SPOT.y, w: SAMPLE_SPOT.w, h: SAMPLE_SPOT.h, page: 0 }; }
-      syncControls(); saveSettings();
-      await loadBytes(new Uint8Array(bytes), kind === 'invoices' ? 'sample-invoices.pdf' : 'sample-payslips.pdf', true);
+      await loadBytes(new Uint8Array(bytes), kind === 'invoices' ? 'sample-invoices.pdf' : 'sample-payslips.pdf', kind);
     } catch (err) { fail(err); }
     S.busy = false;
   }
-  $('#sampleInv').addEventListener('click', function () { loadSample('invoices'); });
-  $('#samplePay').addEventListener('click', function () { loadSample('payslips'); });
+  document.querySelectorAll('[data-sample]').forEach(function (b) {
+    b.addEventListener('click', function () { loadSample(this.getAttribute('data-sample')); });
+  });
 
   if (!window.pdfjsLib || !window.PDFLib) {
     setStatus('The PDF libraries did not load. Please refresh the page.', true);

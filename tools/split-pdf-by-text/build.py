@@ -433,7 +433,7 @@ PRIV = """
   <h2>Your files</h2>
   <p>Split PDF by Text reads your PDF, searches its text and makes the new files inside your browser. Your PDF is not uploaded, sent to a server or kept by this site. When you close or refresh the page, it is gone from the page.</p>
   <h2>What is saved on your device</h2>
-  <p>The page remembers your settings in your browser so you do not have to enter them again: how files are split, the text you typed to look for, the spot you marked, the number of pages for Every N pages, and the advanced options. Your PDF, its text and your file names are not saved. This stays on your device and is not sent anywhere. This site does not set cookies of its own.</p>
+  <p>The page remembers your settings in your browser so you do not have to enter them again: the number of pages for Every N pages, the advanced options and the preview size. The text you type to look for and the spot you mark are not saved, so each visit starts fresh. Your PDF, its text and your file names are not saved either. This stays on your device and is not sent anywhere. This site does not set cookies of its own.</p>
   <h2>Other services</h2>
   <p>The fonts and the open-source code libraries that read and build PDFs (pdf.js and pdf-lib) are served from this site itself, so your browser does not fetch them from anyone else. The only outside service the page talks to is the contact form, and only when you send a message.</p>
   <h2>Analytics and ads</h2>
