@@ -11,6 +11,7 @@ public/                 What gets deployed (Cloudflare Pages output directory)
   pdf-booklet/          PDF Booklet Maker, generated (og.png is kept by hand).
   cut-and-stack/        Cut and Stack PDF Imposer, generated (og.png is kept by hand).
   dust-jacket-maker/    Dust Jacket Maker, generated (og.png is kept by hand).
+  split-pdf-by-text/    Split PDF by Text, generated (og.png is kept by hand).
 tools/
   tallpdf/              Source for Tall PDF Slicer
     tool-src.html       The tool itself
@@ -27,6 +28,9 @@ tools/
     tool-src.html       The tool itself
     demo-src.html       The interactive measure, lay out, print and fold demo on the tool page
     build.py            Builds public/dust-jacket-maker/ (python3 build.py)
+  split-pdf-by-text/    Source for Split PDF by Text
+    tool-src.html       The tool itself (includes its own small zip writer, no JSZip needed)
+    build.py            Builds public/split-pdf-by-text/ (python3 build.py)
 ```
 
 ## Adding a new tool
